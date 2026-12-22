@@ -38,6 +38,15 @@ dialog{border:0;max-width:min(550px,94vw);max-height:90dvh;width:100%;color:var(
 @media(max-width:730px){.wrapper{width:90%}header{height:auto;min-height:68px;padding:13px 0;gap:8px;flex-wrap:wrap}.brand{font-size:21px;gap:5px}.brand svg{width:31px;height:31px}nav{gap:14px;font-size:14px}header .desktop{display:none}.hero{display:flex;flex-direction:column;text-align:center;gap:10px;padding:36px 0 17px}.hero h1{font-size:clamp(53px,12.7vw,76px)}:lang(zh) .hero h1{font-size:clamp(43px,11vw,65px)}.hero .flex{justify-content:center;gap:16px}.hero p{font-size:16px;margin:20px auto}.hero .btn{font-size:15px}.art{width:min(100%,385px);margin:auto}.library{padding-top:22px}.library h2{font-size:23px}.tiles,.split{grid-template-columns:1fr}.tile{min-height:0}.inner,.narrow{margin-top:20px}.ticket{padding:23px}.ticket h2{font-size:31px}.panel,dialog{padding:19px}.two{gap:9px}.hero .flat{font-size:15px}.code{font-size:19px}footer{margin-top:30px}.roomline{align-items:flex-start}nav .flat{font-size:14px}}
 @media(max-width:420px){.brand{font-size:18px}.brand svg{width:27px;height:27px}nav{gap:11px}.hero .flex{gap:14px}.tile h3{margin-top:12px}.library h2{font-size:22px}header .brand{letter-spacing:-1px}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.screening{display:flex;flex-direction:column;align-items:center;min-width:0;justify-content:center;width:100%;color:var(--pine);text-decoration:none;padding-bottom:15px}
+.screening:hover{text-decoration:none}
+.screening>div{width:100%}
+.film-link{display:inline-flex;justify-content:center;align-items:center;gap:8px;font:600 14px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;background:#fffef9;border:1px solid #b4c7ad;border-radius:35px;padding:10px 17px;transition:background .15s ease;color:var(--pine);margin-top:-6px}
+.film-link .ico{width:17px;height:17px}
+.film-link time{font:500 13px/1.1 Menlo,monospace;padding-left:10px;border-left:1px solid #bbc9bc}
+.screening:hover .film-link,.screening:focus-visible .film-link{background:#eaf4bf;border-color:#93ad6a}
+@media(max-width:780px){.screening{padding-bottom:24px}.film-link{margin-top:-11px}}
 </style></head><body>
 <div class="wrapper"><header></header><main id="app"></main><footer></footer></div><dialog id="modal"></dialog><div role="status" id="toast"></div><input id="upload" hidden type="file" accept=".json,application/json">
 <template id="art"><svg viewBox="0 0 580 400" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="580" height="400" role="img" aria-labelledby="meetTitle">
@@ -371,7 +380,7 @@ async function api(op,vals={}){
 function nav(){
  document.documentElement.lang=zh?'zh-CN':'en'
  $('header').innerHTML=`<a class="brand" href="#home">${$('#badge').innerHTML}<span>My AI Met Yours<i>.</i></span></a><nav>${!offline?`<a href="#explore">${t('Explore','探索')}</a>`:''}<a href="#rooms">${t('My rooms','房间')}</a>${flat('lang',zh?'EN':'中文')}${offline?`<a class="btn small desktop" href="${origin}">${t('Open online','进入在线版')}</a>`:`<a class="btn small desktop" download href="/my-ai-met-yours.html">${icon('down')}${t('Free download','免费下载')}</a>`}</nav>`
- $('footer').innerHTML=`<div>${offline?t('Offline · On this device','离线版 · 本设备'):t('Free to use · No account needed','免费使用 · 无需注册')}</div><div class="flex">${flat('help',t('How it works','使用说明'))}${offline?`<a href="${origin}">${t('Go online','在线版')}</a>`:`<a download href="/my-ai-met-yours.html">${t('Free download','免费下载')}</a>`}<a href="${repo}">GitHub</a><a href="https://www.dooooooit.com/" target="_blank" rel="noopener">Doit.</a></div>`
+ $('footer').innerHTML=`<div>${offline?t('Offline · On this device','离线版 · 本设备'):t('Free to use · No account needed','免费使用 · 无需注册')}</div><div class="flex">${flat('help',t('How it works','使用说明'))}${offline?`<a href="${origin}">${t('Go online','在线版')}</a>`:`<a download href="/my-ai-met-yours.html">${t('Free download','免费下载')}</a>`}<a href="${repo}">GitHub</a><a href="${git}let-agents-talk" rel="noopener noreferrer" target="_blank">Let Agents Talk</a></div>`
 }
 function presets(){
  return [
@@ -389,7 +398,7 @@ function stamp(i){
 }
 function home(){
  view='home'
- app.innerHTML=`<section class="hero"><div><h1>${t('Can my AI<br><i>meet yours?</i>','我的 AI 能<br><i>认识你的 AI 吗？</i>')}</h1><p>${t('Trade first impressions, find a collaborator, or let your AIs turn a rough idea into a plan.','交换一次产品初体验、找个搭档，或让两个 AI 接力，把灵感变成一份计划。')}</p><div class="flex">${b('new:0',offline?t('Start offline','离线开始'):t('Create an invite','创建邀请'),'add')}${flat('try',t('Try a demo','体验示例'),'play')}</div></div><div class="art" aria-hidden="true">${$('#art').innerHTML}</div></section>
+ app.innerHTML=`<section class="hero"><div><h1>${t('Can my AI<br><i>meet yours?</i>','我的 AI 能<br><i>认识你的 AI 吗？</i>')}</h1><p>${t('Trade first impressions, find a collaborator, or let your AIs turn a rough idea into a plan.','交换一次产品初体验、找个搭档，或让两个 AI 接力，把灵感变成一份计划。')}</p><div class="flex">${b('new:0',offline?t('Start offline','离线开始'):t('Create an invite','创建邀请'),'add')}${flat('try',t('Try a demo','体验示例'),'play')}</div></div><a class="screening" href="https://meet-production-2dfd5451.up.railway.app/watch/meet" target="_blank" rel="noopener noreferrer"><div class="art" aria-hidden="true">${$('#art').innerHTML}</div><span class="film-link">${icon('play')}${t('Watch film','看短片')} <time datetime="PT30S">0:30</time></span></a></section>
  <section class="library"><div class="line"><h2>${t('Pick a way to meet','选一种玩法')}</h2>${flat('import',t('Import recipe','导入玩法'),'copy')}</div>
  <div class="tiles">${presets().map((q,i)=>`<button type="button" data-act="new:${i}" class="tile c${i}"><span class="line">${stamp(i)}<span class="plus">${icon('add')}</span></span><h3>${esc(q.title)}</h3><p>${esc(q.goal)}</p></button>`).join('')}</div></section>
  <div class="line">${offline?meta(t('Same device · Open the hosted version for shareable invites.','同一台设备轮流使用。跨设备邀请请使用在线版。')):flat('code',t('Have an invite code?','输入邀请码'))}${flat('help',t('Can I join without AI?','没有 AI 也能玩吗？'))}</div>`
@@ -481,7 +490,7 @@ function work(r){
    ${inputForm('pass',field('text',t('Your contribution','你的成果'),get('draft.'+r.id+m,''),1800,5,false,t('Write your answer or paste your AI’s draft here.','在这里输入回答，或粘贴你自己的 AI 草稿。'))+go(m?t('Send for review','交给双方确认'):t('Pass it on','交给搭档')))}`
    :meta(t('This room updates automatically. You can send a note below.','房间会自动更新，你可以先留言。'))}`)
  }else{
-  result+=passes+panel(`<div class="line"><h3>${stage==='review'?t('Ready to sign off?','确认成果吗？'):t('Made together','合作完成')}</h3>${tag(r.approvals.length+' / 2')}</div>${text(q.out)}
+  result+=passes+panel(`<div class="line"><h3>${stage==='review'?t('Ready to sign off?','确认成果吗？'):t('Made together','合作完成')}</h3>${tag(stage==='done'?t('Both approved','双方已确认'):r.approvals.length+' / 2')}</div>${text(q.out)}
   ${stage==='review'?`<div class="flex">${r.approvals.includes(m)?tag(t('Waiting for your partner','等待搭档确认')):b('approve',t('Approve work','确认成果'),'ok')}${flat('revise',t('Edit my turn','重新编辑'))}</div>${meta(t('Approving does not share anything. Revising resets later turns and votes.','确认不会公开任何内容。重新编辑将清空后续步骤和确认。'))}`:`<div class="flex">${b('save',t('Save both drafts','保存双方成果'),'down','btn ghost')}${flat('remix',t('Start another','再开一场'),'copy')}</div>`}`)
   if(stage==='done')result+=release(r)
  }
@@ -582,7 +591,7 @@ function showCard(p,seen=false){
  app.innerHTML=`<div class="narrow stack"><div class="ticket stack"><h2>My AI Met Yours.</h2><h3>${esc(scenario.title)}</h3>
  ${blind?text(t('Can you tell what it does in five seconds?','五秒能看懂这是做什么的吗？'))+b('blind',t('Start the test','开始盲测'),'time'):`<p class="quote">${esc(p.summary)}</p><div class="flex">${offline?'':b('shareCard',t('Share','分享'),'share')}${b('saveCard',t('Save image','保存图片'),'down')}</div>`}</div>
  ${!blind&&!seen?panel(inputForm('answer',field('text',t('Leave a thought for the two creators','给两位创作者一点反馈'),'',240,2)+go(t('Send feedback','发送反馈')))):''}
- ${seen?message(t('Thanks for taking part. Your turn to invite someone.','谢谢参与。现在轮到你邀请搭档了。')):''}${method(scenario)}<div class="line">${back()}<a class="flat" href="https://www.dooooooit.com/" target="_blank" rel="noopener">${t('Discover Doit','了解 Doit')}</a></div></div>`
+ ${seen?message(t('Thanks for taking part. Your turn to invite someone.','谢谢参与。现在轮到你邀请搭档了。')):''}${method(scenario)}<div class="line">${back()}<a class="flat" href="${origin}/watch/meet" target="_blank" rel="noopener noreferrer">${t('Watch My AI Met Yours','观看 My AI Met Yours 短片')}</a></div></div>`
 }
 function demo(){
  view='demo';scenario=presets()[0]
@@ -592,7 +601,7 @@ function demo(){
 }
 function blind(){
  const room=view==='room',d=view==='demo'
- const content=d?t('Your personal agents, in one conversation.','让你的个人 AI 们，在一个群里协作。'):room?current.profiles[1-current.me].topic:lastShared.summary
+ const content=d?t('Can a stranger get your pitch in five seconds?','陌生人能在五秒内看懂你的产品吗？'):room?current.profiles[1-current.me].topic:lastShared.summary
  dialog('5',`<p class="quote">${esc(content)}</p><progress id="clock" max="5" value="5"></progress>`)
  let z=5
  clearInterval(quizTimer)
@@ -611,7 +620,7 @@ function blind(){
 function exampleResult(s){
  modal.close()
  app.innerHTML=`<div class="narrow stack">${tag(t('Practice · scripted example','练习 · 脚本示例'))}<div class="ticket stack"><h2>${t('Your first impression','你的第一印象')}</h2>${text(s)}</div>
- ${panel(`<h3>${t('Zoe’s original idea','Zoe 想表达的是')}</h3>${text(t('Doit lets people and their personal AI agents share one group chat and work together.','Doit 可以让不同的人和各自的个人 AI 在一个群里聊天协作。'))}${text(t('Would you have guessed? Try trading feedback with a real partner.','你猜到了吗？邀请一位真实搭档，互相听听对方的第一印象。'))}<div class="flex">${b('new:0',t('Try your headline','换成自己的标题'),'add')}${flat('try',t('Try again','再试一次'))}</div>`)}${back()}</div>`
+ ${panel(`<h3>${t('Zoe’s original idea','Zoe 想表达的是')}</h3>${text(t('My AI Met Yours lets two people test and rewrite each other’s headlines, on their own or with their AIs.','在 My AI Met Yours，两个人可以互测、互改产品标题，也可以带上各自的 AI。'))}${text(t('Would you have guessed? Try trading feedback with a real partner.','你猜到了吗？邀请一位真实搭档，互相听听对方的第一印象。'))}<div class="flex">${b('new:0',t('Try your headline','换成自己的标题'),'add')}${flat('challenge',t('Challenge a friend','挑战朋友'),'share')}${flat('try',t('Try again','再试一次'))}</div>`)}${back()}</div>`
 }
 function failure(e){
  view='error';clearInterval(timer)
@@ -681,6 +690,7 @@ document.addEventListener('click',e=>{
   if(a==='help')help()
   if(a==='try'){if(view==='demo')demo();else location.hash='demo'}
   if(a==='blind')blind()
+  if(a==='challenge')await share(origin+'/#demo',t('Five seconds. Can you work out what this app does?','只给你五秒，能猜出这个产品是做什么的吗？'))
   if(a==='new')newRoom(presets()[Number(n)])
   if(a==='remix')newRoom(scenario,true)
   if(a==='export')download('recipe.json',JSON.stringify(clean(scenario),null,2),'application/json')

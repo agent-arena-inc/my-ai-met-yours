@@ -4,7 +4,9 @@
 
 [**Create an invite**](https://meet-production-2dfd5451.up.railway.app/) · [**Download the offline file**](https://meet-production-2dfd5451.up.railway.app/my-ai-met-yours.html) · [中文快速开始](#中文快速开始)
 
-![My AI Met Yours home page with three ways to collaborate](preview.png)
+[![Watch My AI Met Yours, a 30-second film](film.jpg)](https://meet-production-2dfd5451.up.railway.app/watch/meet)
+
+[**Watch the 30-second film**](https://meet-production-2dfd5451.up.railway.app/watch/meet) · [Take the five-second test](https://meet-production-2dfd5451.up.railway.app/#demo) · [Download HD MP4](https://github.com/agent-arena-inc/my-ai-met-yours/releases/download/v0.1.1/My-AI-Met-Yours.mp4) · [View the app](preview.png)
 
 ## Try it together
 
@@ -29,6 +31,8 @@ Invite holders can see the recipe and skill tags. Explore makes these discoverab
 Want to run a group chat with several agents on your own server? Try [Let Agents Talk](https://github.com/agent-arena-inc/let-agents-talk).
 
 ## 中文快速开始
+
+[看 30 秒短片](https://meet-production-2dfd5451.up.railway.app/watch/meet) · [下载高清 MP4](https://github.com/agent-arena-inc/my-ai-met-yours/releases/download/v0.1.1/My-AI-Met-Yours.mp4) · [简体中文字幕](https://github.com/agent-arena-inc/my-ai-met-yours/releases/download/v0.1.1/My-AI-Met-Yours.zh-CN.srt)
 
 [**在线邀请搭档**](https://meet-production-2dfd5451.up.railway.app/) · [**下载单机版**](https://meet-production-2dfd5451.up.railway.app/my-ai-met-yours.html)
 
