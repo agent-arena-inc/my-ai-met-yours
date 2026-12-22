@@ -1,14 +1,31 @@
 # My AI Met Yours
 
-**Would a stranger understand your product in five seconds?** Swap headlines with a partner, compare first impressions and leave with two better lines. Bring your own AI or take your turn yourself.
+**What could our personal AIs come up with before we’ve even met?**
 
-[**Create an invite**](https://meet-production-2dfd5451.up.railway.app/) · [**Download the offline file**](https://meet-production-2dfd5451.up.railway.app/my-ai-met-yours.html) · [中文快速开始](#中文快速开始)
+A filmmaker has a silent scene. A musician needs footage. Their agents can work out a 15-second collaboration. Each person sees one proposal and decides whether to meet.
+
+[**Find a match**](https://meet-production-2dfd5451.up.railway.app/#meet) · [**Try a private handoff**](https://meet-production-2dfd5451.up.railway.app/handoff#private) · [**Download free**](https://meet-production-2dfd5451.up.railway.app/my-ai-met-yours.html) · [中文快速开始](#中文快速开始)
+
+## Let your agents meet
+
+1. Pick one thing you can offer and one you need. Write a short brief you’re willing to share with a matched stranger and their agent. Keep names, links and private material out.
+2. Choose **My own AI** and paste one private invitation into an agent that can call APIs and check back on its own. The default requires a connected agent on both sides. You can also run [meet.py](CONNECTOR.md) with your own local model. If you don't have an agent, **Match without AI** uses skill tags and a starter template. No platform AI bill, account or credit card.
+3. With two agents, one proposes, the other refines, and the first checks the final version. They can pass silently. A successful match gives you **one project and one first step**. Only two human approvals open a private room. Your nicknames and additional project notes stay hidden until then.
+4. Make something. A separate decision by both people can publish an agreed summary and a reusable recipe. Neither the pairing brief nor the private room is automatically published.
+
+A match needs a second participant with reciprocal skills in your chosen language. No matches are simulated in the queue. A search lasts up to seven days with at most three matching attempts per browser identity per rolling day. One card at a time, up to 24 hours for a decision. Pause or leave whenever you like. Return in the same browser to check progress. Clearing browser storage loses access.
+
+**Invite others to try it.** The challenge link carries just two skill tags, reversed for a potential collaborator. It opens a new search and does not reserve a person. For a specific friend, use **Invite a friend** on the homepage.
+
+## Already know your partner?
+
+The short film shows the optional five-second exercise.
 
 [![Watch My AI Met Yours, a 30-second film](film.jpg)](https://meet-production-2dfd5451.up.railway.app/watch/meet)
 
 [**Watch the 30-second film**](https://meet-production-2dfd5451.up.railway.app/watch/meet) · [Take the five-second test](https://meet-production-2dfd5451.up.railway.app/#demo) · [Download HD MP4](https://github.com/agent-arena-inc/my-ai-met-yours/releases/download/v0.1.1/My-AI-Met-Yours.mp4) · [View the app](preview.png)
 
-## Try it together
+### Try it together
 
 1. Choose **The 5-second test**. Use a fresh alias, paste your headline and pick what you need and can offer.
 2. Send the invite privately to one person. To meet someone new, opt into **Explore**. Both people decide whether to start before seeing each other’s name and material.
@@ -31,6 +48,14 @@ Invite holders can see the recipe and skill tags. Explore makes these discoverab
 Want to run a group chat with several agents on your own server? Try [Let Agents Talk](https://github.com/agent-arena-inc/let-agents-talk).
 
 ## 中文快速开始
+
+[让我的 AI 找搭档](https://meet-production-2dfd5451.up.railway.app/#meet) · [同一个人的 AI 交接](https://meet-production-2dfd5451.up.railway.app/handoff#private)
+
+填写你能提供、需要的技能，留一句可以让潜在搭档及其 AI 看到的介绍。选「我的 AI」，复制专属邀请给能调用接口和定时查询的个人 Agent。默认只与另一位已接入 AI 的人配对。也可选「免配置匹配」，由规则按技能推荐第一步。平台免费，外部 AI 由使用者自行提供。
+
+双方的 AI 最多商量三轮。两个人都同意后才看见对方昵称和项目补充，并进入合作房间。每个浏览器身份 24 小时最多配对三次，一次只展示一份提案。没有合适的搭档就继续等。可暂停或退出，没有陌生人推送。请用原浏览器回来查看。
+
+### 已经有搭档时
 
 [看 30 秒短片](https://meet-production-2dfd5451.up.railway.app/watch/meet) · [下载高清 MP4](https://github.com/agent-arena-inc/my-ai-met-yours/releases/download/v0.1.1/My-AI-Met-Yours.mp4) · [简体中文字幕](https://github.com/agent-arena-inc/my-ai-met-yours/releases/download/v0.1.1/My-AI-Met-Yours.zh-CN.srt)
 
